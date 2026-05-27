@@ -1,0 +1,608 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Данил — Легенда Системного Администрирования</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #000000;
+            --secondary: #ffffff;
+            --accent: #1a1a1a;
+            --highlight: #2d2d2d;
+        }
+
+        body {
+            font-family: 'Courier New', monospace;
+            background: linear-gradient(135deg, #0a0a0a 0%, #1a1a1a 50%, #000000 100%);
+            color: #ffffff;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        /* Анимированный фон с частицами */
+        .particles {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+            overflow: hidden;
+        }
+
+        .particle {
+            position: absolute;
+            width: 4px;
+            height: 4px;
+            background: rgba(255, 255, 255, 0.3);
+            border-radius: 50%;
+            animation: float 15s infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(100vh) rotate(0deg); opacity: 0; }
+            10% { opacity: 1; }
+            90% { opacity: 1; }
+            100% { transform: translateY(-100vh) rotate(720deg); opacity: 0; }
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 80px 20px;
+            position: relative;
+            z-index: 1;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 80px;
+            animation: fadeInDown 1s ease-out;
+        }
+
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .title-container {
+            position: relative;
+            display: inline-block;
+        }
+
+        h1 {
+            font-size: clamp(2rem, 6vw, 4rem);
+            font-weight: 900;
+            letter-spacing: -2px;
+            margin-bottom: 20px;
+            background: linear-gradient(135deg, #ffffff 0%, #888888 50%, #ffffff 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: glow 3s ease-in-out infinite;
+            text-transform: uppercase;
+        }
+
+        @keyframes glow {
+            0%, 100% { filter: drop-shadow(0 0 20px rgba(255,255,255,0.3)); }
+            50% { filter: drop-shadow(0 0 40px rgba(255,255,255,0.6)); }
+        }
+
+        .subtitle {
+            font-size: clamp(1rem, 2vw, 1.5rem);
+            color: #888;
+            font-weight: 300;
+            letter-spacing: 5px;
+            text-transform: uppercase;
+            animation: fadeInUp 1s ease-out 0.3s both;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .joke-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-bottom: 60px;
+        }
+
+        .joke-card {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 20px;
+            padding: 35px;
+            backdrop-filter: blur(10px);
+            transition: all 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            position: relative;
+            overflow: hidden;
+            cursor: pointer;
+            animation: fadeInUp 0.6s ease-out both;
+        }
+
+        .joke-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.1), transparent);
+            transition: left 0.5s;
+        }
+
+        .joke-card:hover::before {
+            left: 100%;
+        }
+
+        .joke-card:hover {
+            transform: translateY(-15px) scale(1.02);
+            border-color: rgba(255, 255, 255, 0.3);
+            box-shadow: 
+                0 20px 60px rgba(0, 0, 0, 0.5),
+                0 0 40px rgba(255, 255, 255, 0.1);
+        }
+
+        .joke-number {
+            font-size: 0.8rem;
+            color: #666;
+            margin-bottom: 20px;
+            font-weight: 700;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            position: relative;
+        }
+
+        .joke-number::after {
+            content: '';
+            display: block;
+            width: 50px;
+            height: 2px;
+            background: linear-gradient(90deg, #fff, transparent);
+            margin-top: 10px;
+        }
+
+        .joke-text {
+            font-size: 1.1rem;
+            font-weight: 400;
+            line-height: 1.8;
+            margin-bottom: 20px;
+        }
+
+        .emoji {
+            font-size: 2.5rem;
+            display: block;
+            animation: bounce 2s infinite;
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        .joke-card:hover .emoji {
+            animation: spin 1s ease-in-out;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg) scale(1); }
+            50% { transform: rotate(180deg) scale(1.3); }
+            100% { transform: rotate(360deg) scale(1); }
+        }
+
+        .terminal {
+            background: #000;
+            border: 1px solid #333;
+            border-radius: 10px;
+            padding: 20px;
+            margin-bottom: 40px;
+            font-family: 'Courier New', monospace;
+            animation: fadeIn 1s ease-out 0.5s both;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .terminal-header {
+            display: flex;
+            gap: 8px;
+            margin-bottom: 15px;
+        }
+
+        .terminal-dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+        }
+
+        .terminal-dot.red { background: #ff5f56; }
+        .terminal-dot.yellow { background: #ffbd2e; }
+        .terminal-dot.green { background: #27ca40; }
+
+        .terminal-text {
+            color: #00ff00;
+            font-size: 0.9rem;
+            line-height: 1.8;
+        }
+
+        .terminal-text::before {
+            content: '$ ';
+            color: #00ff00;
+        }
+
+        .cursor {
+            animation: blink 1s infinite;
+        }
+
+        @keyframes blink {
+            0%, 50% { opacity: 1; }
+            51%, 100% { opacity: 0; }
+        }
+
+        footer {
+            text-align: center;
+            margin-top: 80px;
+            padding-top: 40px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: #666;
+            font-size: 0.9rem;
+            animation: fadeIn 1s ease-out 1s both;
+        }
+
+        .stats {
+            display: flex;
+            justify-content: center;
+            gap: 40px;
+            margin-bottom: 40px;
+            flex-wrap: wrap;
+        }
+
+        .stat-item {
+            text-align: center;
+            padding: 20px 30px;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 15px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: 900;
+            background: linear-gradient(135deg, #fff, #888);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .stat-label {
+            font-size: 0.8rem;
+            color: #888;
+            margin-top: 5px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                padding: 40px 15px;
+            }
+            .joke-grid {
+                grid-template-columns: 1fr;
+            }
+            .stats {
+                gap: 20px;
+            }
+            .stat-item {
+                flex: 1 1 150px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="particles" id="particles"></div>
+
+    <div class="container">
+        <header>
+            <div class="title-container">
+                <h1>Данил</h1>
+            </div>
+            <p class="subtitle">Легенда Системного Администрирования</p>
+        </header>
+
+        <div class="terminal">
+            <div class="terminal-header">
+                <div class="terminal-dot red"></div>
+                <div class="terminal-dot yellow"></div>
+                <div class="terminal-dot green"></div>
+            </div>
+            <div class="terminal-text">
+                root@danil-server:~# whoami<br>
+                sysadmin_legend<br>
+                root@danil-server:~# uptime<br>
+                99.999% uptime (server has never slept)<span class="cursor">█</span>
+            </div>
+        </div>
+
+        <div class="stats">
+            <div class="stat-item">
+                <div class="stat-number">∞</div>
+                <div class="stat-label">Паролей сброшено</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-number">404</div>
+                <div class="stat-label">Проблем решено</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-number">0</div>
+                <div class="stat-label">Спокойных ночей</div>
+            </div>
+        </div>
+
+        <div class="joke-grid">
+            <div class="joke-card" style="animation-delay: 0.1s">
+                <div class="joke-number">Шутка №1</div>
+                <div class="joke-text">
+                    Почему Данил не спит?<br>
+                    Потому что серверы не моргают!
+                    <span class="emoji">🖥️</span>
+                </div>
+            </div>
+
+            <div class="joke-card" style="animation-delay: 0.2s">
+                <div class="joke-number">Шутка №2</div>
+                <div class="joke-text">
+                    Данил на пляже. Песок.<br>
+                    — Это что, не отформатированный диск?<br>
+                    — Нет, это пляж.<br>
+                    — Сейчас починим.
+                    <span class="emoji">🏖️</span>
+                </div>
+            </div>
+
+            <div class="joke-card" style="animation-delay: 0.3s">
+                <div class="joke-number">Шутка №3</div>
+                <div class="joke-text">
+                    Как Данил поздравляет с днём рождения?<br>
+                    «Пусть твой uptime будет 100%, а latency — 0ms!»
+                    <span class="emoji">🎂</span>
+                </div>
+            </div>
+
+            <div class="joke-card" style="animation-delay: 0.4s">
+                <div class="joke-number">Шутка №4</div>
+                <div class="joke-text">
+                    Данил пришёл в банк.<br>
+                    — Хочу открыть счёт.<br>
+                    — Какой?<br>
+                    — SSH, с ключом доступа.
+                    <span class="emoji">🏦</span>
+                </div>
+            </div>
+
+            <div class="joke-card" style="animation-delay: 0.5s">
+                <div class="joke-number">Шутка №5</div>
+                <div class="joke-text">
+                    Почему Данил не пользуется Wi-Fi?<br>
+                    Потому что он предпочитает connection с гарантией!
+                    <span class="emoji">📡</span>
+                </div>
+            </div>
+
+            <div class="joke-card" style="animation-delay: 0.6s">
+                <div class="joke-number">Шутка №6</div>
+                <div class="joke-text">
+                    Данил в ресторане:<br>
+                    — Вам меню?<br>
+                    — Да, но только в JSON.<br>
+                    — ...<br>
+                    — Шучу, давайте как у всех.
+                    <span class="emoji">🍽️</span>
+                </div>
+            </div>
+
+            <div class="joke-card" style="animation-delay: 0.7s">
+                <div class="joke-number">Шутка №7</div>
+                <div class="joke-text">
+                    Сколько Данила нужно, чтобы вкрутить лампочку?<br>
+                    Один. Но он сначала напишет скрипт для автоматической замены ламп.
+                    <span class="emoji">💡</span>
+                </div>
+            </div>
+
+            <div class="joke-card" style="animation-delay: 0.8s">
+                <div class="joke-number">Шутка №8</div>
+                <div class="joke-text">
+                    Данил на свидании:<br>
+                    — Ты веришь в любовь с первого взгляда?<br>
+                    — А ты веришь в ping с первого пакета?<br>
+                    — ... Давай начнём с TCP handshake.
+                    <span class="emoji">💕</span>
+                </div>
+            </div>
+
+            <div class="joke-card" style="animation-delay: 0.9s">
+                <div class="joke-number">Шутка №9</div>
+                <div class="joke-text">
+                    Почему Данил не играет в прятки?<br>
+                    Потому что good luck hiding от того, кто знает netstat -an!
+                    <span class="emoji">🙈</span>
+                </div>
+            </div>
+
+            <div class="joke-card" style="animation-delay: 1.0s">
+                <div class="joke-number">Шутка №10</div>
+                <div class="joke-text">
+                    Данил купил новые часы.<br>
+                    Продавец: — Они водонепроницаемые!<br>
+                    Данил: — А от DDoS атак?
+                    <span class="emoji">⌚</span>
+                </div>
+            </div>
+
+            <div class="joke-card" style="animation-delay: 1.1s">
+                <div class="joke-number">Шутка №11</div>
+                <div class="joke-text">
+                    Данил в супермаркете:<br>
+                    — Вам пакет?<br>
+                    — Да, tar.gz.<br>
+                    — ... Вам обычный пакет или большой?
+                    <span class="emoji">🛒</span>
+                </div>
+            </div>
+
+            <div class="joke-card" style="animation-delay: 1.2s">
+                <div class="joke-number">Шутка №12</div>
+                <div class="joke-text">
+                    Почему Данил не использует облака?<br>
+                    Потому что он доверяет только своим серверам в подвале!
+                    <span class="emoji">☁️</span>
+                </div>
+            </div>
+
+            <div class="joke-card" style="animation-delay: 1.3s">
+                <div class="joke-number">Шутка №13</div>
+                <div class="joke-text">
+                    Данил на рыбалке.<br>
+                    Друг: — Поймал что-нибудь?<br>
+                    Данил: — Нет, но я настроил firewall на удочке.
+                    <span class="emoji">🎣</span>
+                </div>
+            </div>
+
+            <div class="joke-card" style="animation-delay: 1.4s">
+                <div class="joke-number">Шутка №14</div>
+                <div class="joke-text">
+                    Как Данил говорит «люблю»?<br>
+                    «Твой порт открыт для меня 24/7»
+                    <span class="emoji">❤️</span>
+                </div>
+            </div>
+
+            <div class="joke-card" style="animation-delay: 1.5s">
+                <div class="joke-number">Шутка №15</div>
+                <div class="joke-text">
+                    Данил в такси:<br>
+                    — Куда едем?<br>
+                    — В 192.168.1.1<br>
+                    — ... Домой?
+                    <span class="emoji">🚗</span>
+                </div>
+            </div>
+
+            <div class="joke-card" style="animation-delay: 1.6s">
+                <div class="joke-number">Шутка №16</div>
+                <div class="joke-text">
+                    Почему Данил не боится темноты?<br>
+                    Потому что он видит в терминале лучше всех!
+                    <span class="emoji">🌙</span>
+                </div>
+            </div>
+
+            <div class="joke-card" style="animation-delay: 1.7s">
+                <div class="joke-number">Шутка №17</div>
+                <div class="joke-text">
+                    Данил на свадьбе:<br>
+                    Священник: — Обменяйтесь кольцами!<br>
+                    Данил: — А токены сессии обновим?
+                    <span class="emoji">💒</span>
+                </div>
+            </div>
+
+            <div class="joke-card" style="animation-delay: 1.8s">
+                <div class="joke-number">Шутка №18</div>
+                <div class="joke-text">
+                    Данил в спортзале:<br>
+                    — Что качаешь?<br>
+                    — Серверы.<br>
+                    — ... Физические или виртуальные?<br>
+                    — Оба.
+                    <span class="emoji">💪</span>
+                </div>
+            </div>
+
+            <div class="joke-card" style="animation-delay: 1.9s">
+                <div class="joke-number">Шутка №19</div>
+                <div class="joke-text">
+                    Почему Данил не пользуется GPS?<br>
+                    Потому что он всегда знает свой IP!
+                    <span class="emoji">🗺️</span>
+                </div>
+            </div>
+
+            <div class="joke-card" style="animation-delay: 2.0s">
+                <div class="joke-number">Шутка №20</div>
+                <div class="joke-text">
+                    Данил в последний раз.<br>
+                    Врач: — Вам нужно отдохнуть.<br>
+                    Данил: — Я уже пробовал. Мой сервер не отпускает.
+                    <span class="emoji">🏥</span>
+                </div>
+            </div>
+        </div>
+
+        <footer>
+            <p>Создано с любовью к sysadmin'ам 💻 | DANIIL SYSTEMS © 2024</p>
+            <p style="margin-top: 10px; font-size: 0.8rem; color: #444;">
+                «It works on my machine» — Данил, всегда
+            </p>
+        </footer>
+    </div>
+
+    <script>
+        // Создание частиц
+        const particlesContainer = document.getElementById('particles');
+        for (let i = 0; i < 50; i++) {
+            const particle = document.createElement('div');
+            particle.className = 'particle';
+            particle.style.left = Math.random() * 100 + '%';
+            particle.style.animationDelay = Math.random() * 15 + 's';
+            particle.style.animationDuration = (15 + Math.random() * 10) + 's';
+            particlesContainer.appendChild(particle);
+        }
+
+        // Анимация при клике на карточку
+        document.querySelectorAll('.joke-card').forEach(card => {
+            card.addEventListener('click', () => {
+                card.style.transform = 'scale(0.95)';
+                setTimeout(() => {
+                    card.style.transform = '';
+                }, 100);
+            });
+        });
+
+        // Параллакс эффект
+        document.addEventListener('mousemove', (e) => {
+            const moveX = (e.clientX - window.innerWidth / 2) * 0.01;
+            const moveY = (e.clientY - window.innerHeight / 2) * 0.01;
+            document.querySelectorAll('.joke-card').forEach((card, index) => {
+                const delay = index * 0.05;
+                card.style.transition = 'transform 0.3s ease';
+            });
+        });
+    </script>
+</body>
+</html>
